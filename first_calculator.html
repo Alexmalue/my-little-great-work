@@ -1,0 +1,152 @@
+#Here the complete code in HTML of first calculator.
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Calculadora da taxa escondida</title>
+<style>
+.calculadora {
+    max-width: 420px;
+    margin: 24px auto;
+    padding: 20px;
+    border: 1px solid #d8e2e0;
+    border-radius: 12px;
+    background: #f7faf9;
+    font-family: Arial, sans-serif;
+    color: #173f3a;
+}
+
+.calculadora h3 {
+    margin-top: 0;
+    color: #0f4c4c;
+}
+.calculadora label {
+    display: block;
+    margin-top: 14px;
+    font-weight: bold;
+}
+
+.calculadora input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #b9cbc8;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.calculadora button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px;
+    background-color: #0f4c4c;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#resultado {
+    margin-top: 16px;
+}
+
+</style>
+</head>
+<body>
+<div class="calculadora">
+    <h3>Calculadora da taxa escondida</h3>
+
+    <form id="form-calculadora">
+        <label for="preco">Preço à vista (R$)</label>
+        <input type="number" id="preco" min="0.01" step="0.01" required>
+
+        <label for="parcela">Valor da parcela (R$)</label>
+        <input type="number" id="parcela" min="0.01" step="0.01" required>
+
+        <label for="parcelas">Número de parcelas</label>
+        <input type="number" id="parcelas" min="1" step="1" required>
+
+        <label for="rendimento">Rendimento do dinheiro guardado (% ao mês)</label>
+        <input type="number" id="rendimento" min="0" step="0.01" required>
+
+        <button type="submit">Calcular</button>
+    </form>
+
+    <div id="resultado" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+function taxaEscondida(preco, parcela, parcelas) {
+  const totalParcelado = parcela * parcelas;
+  if (!Number.isFinite(totalParcelado)) {
+    throw new RangeError("Os valores informados são grandes demais para calcular.");
+  }
+  if (totalParcelado <= preco) {
+    return 0;
+  }
+
+  const valorPresente = taxa =>
+    parcela * (1 - Math.pow(1 + taxa, -parcelas)) / taxa;
+
+  let baixo = 0;
+  let alto = 1;
+  while (valorPresente(alto) > preco) {
+    alto *= 2;
+    if (!Number.isFinite(alto)) {
+      throw new RangeError("Não foi possível encontrar a taxa para esses valores.");
+    }
+  }
+
+  for (let i = 0; i < 1100; i++) {
+    const meio = (baixo + alto) / 2;
+    if (meio === baixo || meio === alto) {
+      break;
+    }
+    const valorHoje = valorPresente(meio);
+    if (valorHoje > preco) {
+      baixo = meio;
+    } else {
+      alto = meio;
+    }
+  }
+  return (baixo + alto) / 2;
+}
+
+const formulario = document.getElementById("form-calculadora");
+const resultado = document.getElementById("resultado");
+
+formulario.addEventListener("submit", function (evento) {
+  evento.preventDefault();
+  if (!formulario.reportValidity()) {
+    return;
+  }
+
+  const preco = Number(document.getElementById("preco").value);
+  const parcela = Number(document.getElementById("parcela").value);
+  const parcelas = Number(document.getElementById("parcelas").value);
+  const rendimento = Number(document.getElementById("rendimento").value) / 100;
+
+  try {
+    const taxa = taxaEscondida(preco, parcela, parcelas);
+    const diferenca = taxa - rendimento;
+    let recomendacao;
+    if (Math.abs(diferenca) < 1e-9) {
+      recomendacao = "As opções são equivalentes considerando esses valores.";
+    } else if (diferenca > 0) {
+      recomendacao = "Melhor pagar à vista: a taxa escondida é maior que o rendimento.";
+    } else {
+      recomendacao = "Melhor parcelar: o dinheiro guardado rende mais que a taxa escondida.";
+    }
+
+    resultado.textContent =
+      `Taxa escondida: ${(taxa * 100).toFixed(2)}% ao mês. ${recomendacao}`;
+  } catch (erro) {
+    resultado.textContent = erro.message;
+  }
+});
+</script>
+</body>
+</html>
