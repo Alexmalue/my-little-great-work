@@ -1,4 +1,4 @@
-In this file my first work in Python language. This calculates the hidden fee in purchase transactions.
+#In this file my first work in Python language. This calculates the hidden fee in purchase transactions.
 
 def taxa_escondida(preco_a_vista, parcela, n_parcelas):
     if parcela * n_parcelas <= preco_a_vista:
