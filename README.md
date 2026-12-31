@@ -13,6 +13,8 @@ The rule of this repository is simple, I only publish code that I can explain in
 | [Hidden fee calculator, Python](first_calculator.py) | Finds the hidden monthly interest rate in an installment purchase and compares it with the return on money kept invested, to decide between paying upfront or in installments. | Functions, conditionals, user input, and a bisection search for the rate. |
 | [Hidden fee calculator, web version](first_calculator.html) | The same calculator as a small web page, published for readers of my financial education blog. | HTML forms, CSS, JavaScript, input validation, and number formatting. |
 | [Real value of money calculator](second_calculator.html) | Shows the nominal value of an investment, its real value after inflation, and the real gain over a number of months. | Loops, compound growth, inflation adjustment, and Brazilian currency formatting. |
+| [Money jars, Python](little_boxes.py) | Splits monthly income into the six jars from *Secrets of the Millionaire Mind*, 50% for basic needs and 10% each for financial freedom, long term savings, education, fun, and giving. | Variables, percentages, user input, and money formatting. |
+| [Money jars, web version](caixinhas.html) | The same jar system as a small web page, with Brazilian currency formatting. | HTML forms, CSS, JavaScript functions, and debugging scope and method names. |
 
 ## How to run
 
@@ -24,7 +26,15 @@ python first_calculator.py
 
 The program asks for the upfront price, the installment value, the number of installments, and the monthly return on money kept invested. It prints the hidden rate and a recommendation.
 
-For the web calculators, open `first_calculator.html` or `second_calculator.html` in any browser. No installation is needed.
+For the money jars in Python:
+
+```bash
+python little_boxes.py
+```
+
+The program asks for your monthly income and prints how much goes into each jar.
+
+For the web tools, open `first_calculator.html`, `second_calculator.html`, or `caixinhas.html` in any browser. No installation is needed.
 
 ## Learning path
 
@@ -32,7 +42,7 @@ Python is the center of my current route, backend, data, automation, and AI, wit
 
 ## Roadmap
 
-- [ ] Money jars calculator, based on the jar system from *Secrets of the Millionaire Mind*
+- [x] Money jars calculator, based on the jar system from *Secrets of the Millionaire Mind*
 - [ ] A small monitor for three long term stocks, price, average cost, dividends, and yield on cost
 - [ ] A reader that turns receipts or expenses into a spreadsheet summary
 - [ ] A script and carousel generator for financial education content, with human review before publishing
