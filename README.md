@@ -15,6 +15,7 @@ The rule of this repository is simple, I only publish code that I can explain in
 | [Real value of money calculator](second_calculator.html) | Shows the nominal value of an investment, its real value after inflation, and the real gain over a number of months. | Loops, compound growth, inflation adjustment, and Brazilian currency formatting. |
 | [Money jars, Python](little_boxes.py) | Splits monthly income into the six jars from *Secrets of the Millionaire Mind*, 50% for basic needs and 10% each for financial freedom, long term savings, education, fun, and giving. | Variables, percentages, user input, and money formatting. |
 | [Money jars, web version](caixinhas.html) | The same jar system as a small web page, with Brazilian currency formatting. | HTML forms, CSS, JavaScript functions, and debugging scope and method names. |
+| [My Task List](task_list.html) | A simple task list that adds, completes, and deletes tasks, saving them in the browser so they are still there when the page is reopened. | DOM rendering, events, arrays of objects, and localStorage with JSON. |
 
 ## How to run
 
@@ -34,7 +35,7 @@ python little_boxes.py
 
 The program asks for your monthly income and prints how much goes into each jar.
 
-For the web tools, open `first_calculator.html`, `second_calculator.html`, or `caixinhas.html` in any browser. No installation is needed.
+For the web tools, open `first_calculator.html`, `second_calculator.html`, `caixinhas.html`, or `task_list.html` in any browser. No installation is needed.
 
 ## Learning path
 
