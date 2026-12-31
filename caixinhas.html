@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<style>
+.caixinhas {
+    max-width: 420px;
+    margin: 24px auto;
+    padding: 20px;
+    border: 1px solid #d8e2e0;
+    border-radius: 12px;
+    background: #f7faf9;
+    font-family: Arial, sans-serif;
+    color: #173f3a;
+}
+
+.caixinhas h3 {
+    margin-top: 0;
+    color: #0f4c4c;
+}
+.caixinhas label {
+    display: block;
+    margin-top: 14px;
+    font-weight: bold;
+}
+
+.caixinhas input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #b9cbc8;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.caixinhas button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px;
+    background-color: #0f4c4c;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#resultado {
+    margin-top: 16px;
+}
+
+</style>
+</head>
+<body>
+  <main>
+  <div class="caixinhas">
+    <h1>Caixinhas do Eker</h1>
+    <form>
+      <label for="renda">Renda mensal:</label>
+      <input type="number" id="renda" step="0.01" required>
+
+      <button type="button" onclick="dividirNasCaixinhas()">Dividir nas caixinhas</button>
+   
+  </form>
+
+  <p id="resultado"></p>
+
+    <script>
+
+    function dividirNasCaixinhas() {
+        const renda = parseFloat(document.getElementById('renda').value);    
+        const necessidades = renda * 0.5;
+        const liberdade = renda * 0.1;
+        const diversao = renda * 0.1;
+        const doacao = renda * 0.1;
+        const despesas = renda * 0.1;
+        const instrucao = renda * 0.1;
+        const total = necessidades + liberdade + diversao + doacao + despesas + instrucao;
+
+        document.getElementById('resultado').innerText =
+            `Necessidades básicas: R$ ${necessidades.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}, ` +
+            `Liberdade: R$ ${liberdade.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}, ` +
+            `Diversão: R$ ${diversao.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}, ` +
+            `Doação: R$ ${doacao.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}, ` +
+            `Despesas: R$ ${despesas.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}, ` +
+            `Instrução financeira: R$ ${instrucao.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}, ` +
+            `Total: R$ ${total.toLocaleString('pt-BR', {minimumFractionDigits: 2, maximumFractionDigits: 2})}`;
+    }
+    
+    
+    </script>
+  </main>
+</body>
+</html>
+</html>
