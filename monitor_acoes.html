@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor de Ações</title>
+<style>
+.stock-data {
+    max-width: 420px;
+    margin: 24px auto;
+    padding: 20px;
+    border: 1px solid #d8e2e0;
+    border-radius: 12px;
+    background: #f7faf9;
+    font-family: Arial, sans-serif;
+    color: #173f3a;
+}
+
+.stock-data h3 {
+    margin-top: 0;
+    color: #0f4c4c;
+}
+.stock-data label {
+    display: block;
+    margin-top: 14px;
+    font-weight: bold;
+}
+
+.stock-data input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    border: 1px solid #b9cbc8;
+    border-radius: 8px;
+    box-sizing: border-box;
+}
+
+.stock-data button {
+    width: 100%;
+    margin-top: 18px;
+    padding: 12px;
+    background-color: #0f4c4c;
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#resultado {
+    margin-top: 16px;
+}
+
+</style>
+</head>
+<body>
+    <h1>Monitor de Ações</h1>
+    <p>Bem-vindo ao Monitor de Ações! Aqui você pode acompanhar o desempenho das ações em tempo real.</p>
+    <div class="stock-data">
+        <!-- Dados das ações serão exibidos aqui -->
+
+        <form>
+            <label for="medioPetrobras">Médio Petrobras:</label>
+            <input type="number" id="medioPetrobras" step="0.01" required><br>
+
+            <label for="precoPetrobras">Preço Petrobras:</label>
+            <input type="number" id="precoPetrobras" step="0.01" required><br>
+
+            <label for="medioPorto">Médio Porto:</label>
+            <input type="number" id="medioPorto" step="0.01" required><br>
+
+            <label for="precoPorto">Preço Porto:</label>
+            <input type="number" id="precoPorto" step="0.01" required><br>
+
+            <label for="medioTaesa">Médio Taesa:</label>
+            <input type="number" id="medioTaesa" step="0.01" required><br>
+
+            <label for="precoTaesa">Preço Taesa:</label>
+            <input type="number" id="precoTaesa" step="0.01" required><br>
+
+            <button type="button" onclick="updateStockData()">Atualizar Dados</button>
+        </form>
+         <p id="varPetrobras"></p>
+        <p id="varPorto"></p>
+        <p id="varTaesa"></p>
+    </div>
+    <script>
+    function updateStockData() {
+    // Lógica para atualizar os dados das ações
+    const medioPetrobras = parseFloat(document.getElementById('medioPetrobras').value);
+    const medioPorto = parseFloat(document.getElementById('medioPorto').value);
+    const medioTaesa = parseFloat(document.getElementById('medioTaesa').value);
+
+    const precoPetrobras = parseFloat(document.getElementById('precoPetrobras').value);
+    const precoPorto = parseFloat(document.getElementById('precoPorto').value);
+    const precoTaesa = parseFloat(document.getElementById('precoTaesa').value);
+
+    var_petrobras = (precoPetrobras - medioPetrobras) / medioPetrobras * 100;
+    var_porto = (precoPorto - medioPorto) / medioPorto * 100;
+    var_taesa = (precoTaesa - medioTaesa) / medioTaesa * 100;
+
+    varPetrobras = var_petrobras.toFixed(2) + '%';
+    varPorto = var_porto.toFixed(2) + '%';
+    varTaesa = var_taesa.toFixed(2) + '%';
+
+    document.getElementById('varPetrobras').textContent = varPetrobras;
+    document.getElementById('varPorto').textContent = varPorto;
+    document.getElementById('varTaesa').textContent = varTaesa;
+
+
+}
+    </script>
+</body>
